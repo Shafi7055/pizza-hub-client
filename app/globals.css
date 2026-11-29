@@ -347,6 +347,9 @@ h1, h2, h3, p { margin-top: 0; }
 .cart-checkout-form textarea { resize: vertical; }
 .optional-label { color: var(--muted); font-size: 10px; font-weight: 400; }
 .cart-submit { width: 100%; margin-top: 4px; border: 0; cursor: pointer; }
+.cart-submit-secondary { border: 1px solid var(--line); color: var(--ink); background: transparent; }
+.cart-submit-secondary:hover { border-color: var(--orange); color: var(--orange-dark); }
+.cart-unpaid-note { margin: 0; }
 .cart-submit:disabled { cursor: wait; opacity: .7; }
 .cart-empty { padding: 54px 20px; border: 1px dashed #ded6c9; border-radius: 9px; text-align: center; }
 .cart-empty > span { color: var(--orange); font-size: 37px; }

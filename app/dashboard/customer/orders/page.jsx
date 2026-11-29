@@ -51,7 +51,7 @@ export default function CustomerOrdersPage() {
             order.restaurant,
             formatDeliveryDate(order.deliveryDate),
             order.address,
-            order.paymentStatus === "paid" ? "Paid with Stripe" : "—",
+            order.paymentStatus === "paid" ? "Paid with Stripe" : order.paymentStatus === "unpaid" ? "Unpaid" : "—",
             <span className={`status-pill ${order.status}`} key={order.id}>{order.status}</span>,
             order.status === "pending"
               ? <button className="table-action" type="button" onClick={() => cancelOrder(order.id)}>Cancel order</button>

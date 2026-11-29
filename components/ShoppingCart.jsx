@@ -20,16 +20,17 @@ function getMinimumDeliveryTime() {
 export default function ShoppingCart() {
   const router = useRouter();
   const { user, ready: authReady } = useDemoAuth();
-  const { items, ready: cartReady, itemCount, setQuantity, removeItem } = useCart();
+  const { items, ready: cartReady, itemCount, setQuantity, removeItem, clearCart } = useCart();
   const [deliveryDate, setDeliveryDate] = useState("");
   const [address, setAddress] = useState("");
   const [message, setMessage] = useState("");
   const [notice, setNotice] = useState("");
-  const [submitting, setSubmitting] = useState(false);
+  const [submittingAction, setSubmittingAction] = useState("");
   const subtotal = items.reduce((total, item) => total + item.price * item.quantity, 0);
 
   async function submitOrder(event) {
     event.preventDefault();
+    const placeWithoutPayment = event.nativeEvent.submitter?.value === "place-order";
     if (!user) {
       router.push("/sign-in?next=%2Fcart");
       return;
@@ -38,10 +39,10 @@ export default function ShoppingCart() {
       setNotice("Please sign in with a customer account to place an order.");
       return;
     }
-    setSubmitting(true);
+    setSubmittingAction(placeWithoutPayment ? "place-order" : "payment");
     setNotice("");
     try {
-      const { url } = await api("/api/orders/checkout", {
+      const result = await api(placeWithoutPayment ? "/api/orders/place" : "/api/orders/checkout", {
         method: "POST",
         body: JSON.stringify({
           items: items.map((item) => ({ itemId: item.id, quantity: item.quantity })),
@@ -50,11 +51,16 @@ export default function ShoppingCart() {
           message,
         }),
       });
-      window.location.assign(url);
+      if (placeWithoutPayment) {
+        clearCart();
+        router.push("/dashboard/customer/orders");
+      } else {
+        window.location.assign(result.url);
+      }
     } catch (error) {
       setNotice(error.message);
     } finally {
-      setSubmitting(false);
+      setSubmittingAction("");
     }
   }
 
@@ -114,7 +120,7 @@ export default function ShoppingCart() {
             <h2>Order summary</h2>
             <div className="cart-summary-row"><span>Items ({itemCount})</span><strong>{formatPrice(subtotal)}</strong></div>
             <div className="cart-summary-total"><span>Subtotal</span><strong>{formatPrice(subtotal)}</strong></div>
-            <p className="cart-summary-note">Pay securely with Stripe. Your order is sent to the restaurant after payment confirmation.</p>
+            <p className="cart-summary-note">Pay securely with Stripe, or place a pending order without paying now. The restaurant will review your request.</p>
 
             {user?.role === "customer" ? (
               <form className="cart-checkout-form" onSubmit={submitOrder}>
@@ -136,9 +142,13 @@ export default function ShoppingCart() {
                   Notes for the restaurant <span className="optional-label">Optional</span>
                   <textarea maxLength={500} rows="2" value={message} onChange={(event) => setMessage(event.target.value)} placeholder="Anything they should know?" />
                 </label>
-                <button className="button button-orange cart-submit" type="submit" disabled={submitting}>
-                  {submitting ? "Opening secure checkout…" : "Continue to payment"} <span>→</span>
+                <button className="button button-orange cart-submit" type="submit" disabled={Boolean(submittingAction)}>
+                  {submittingAction === "payment" ? "Opening secure checkout…" : "Continue to payment"} <span>→</span>
                 </button>
+                <button className="button cart-submit cart-submit-secondary" type="submit" value="place-order" disabled={Boolean(submittingAction)}>
+                  {submittingAction === "place-order" ? "Placing order…" : "Place order"}
+                </button>
+                <p className="cart-summary-note cart-unpaid-note">This creates a pending, unpaid order. No card will be charged.</p>
               </form>
             ) : user ? (
               <p className="cart-auth-note">Ordering is available to customer accounts. Sign out and sign in as a customer to continue.</p>

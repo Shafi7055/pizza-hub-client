@@ -59,7 +59,7 @@ export default function VendorOrdersPage() {
             `${order.itemName}${order.quantity > 1 ? ` × ${order.quantity}` : ""}`,
             formatDeliveryDate(order.deliveryDate),
             order.address,
-            order.paymentStatus === "paid" ? "Paid" : "—",
+            order.paymentStatus === "paid" ? "Paid" : order.paymentStatus === "unpaid" ? "Unpaid" : "—",
             <span className={`status-pill ${order.status}`} key={order.id}>{order.status}</span>,
             order.status === "pending"
               ? <span className="row-actions" key={`actions-${order.id}`}><button disabled={updatingId === order.id} onClick={() => updateStatus(order.id, "accepted")} type="button">Accept</button><button disabled={updatingId === order.id} onClick={() => updateStatus(order.id, "rejected")} type="button">Reject</button></span>

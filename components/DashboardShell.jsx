@@ -23,6 +23,7 @@ const dashboardLinks = {
   ],
   admin: [
     { href: "/dashboard/admin", label: "Overview", icon: "⌂" },
+    { href: "/dashboard/admin/orders", label: "Orders", icon: "↗" },
     { href: "/dashboard/admin/users", label: "Manage users", icon: "◎" },
     { href: "/dashboard/admin/menu-items", label: "Manage menu items", icon: "▤" },
     { href: "/dashboard/admin/transactions", label: "Transactions", icon: "$" },

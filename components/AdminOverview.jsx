@@ -48,6 +48,7 @@ export default function AdminOverview() {
       ]}
     >
       <div className="admin-shortcuts">
+        <Link href="/dashboard/admin/orders">Review customer orders <span>→</span></Link>
         <Link href="/dashboard/admin/users">Manage users <span>→</span></Link>
         <Link href="/dashboard/admin/menu-items">Review menu items <span>→</span></Link>
         <Link href="/dashboard/admin/transactions">View transactions <span>→</span></Link>
