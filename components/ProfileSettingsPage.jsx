@@ -51,7 +51,7 @@ export default function ProfileSettingsPage({ audience }) {
     <DashboardPage
       eyebrow="YOUR ACCOUNT"
       title="Profile settings"
-      description={`Manage the ${profileAudience} profile details for this demo workspace.`}
+      description={`Manage your ${profileAudience} profile details.`}
     >
       <section className="dashboard-panel">
         <div className="panel-heading">

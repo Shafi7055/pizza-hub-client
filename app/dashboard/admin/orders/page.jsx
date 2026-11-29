@@ -50,7 +50,7 @@ export default function AdminOrdersPage() {
     <DashboardPage
       eyebrow="ORDER MANAGEMENT"
       title="Customer orders"
-      description="Review order requests across PizzaHub, including orders placed without payment."
+      description="Review order requests across PizzaHub."
       stats={[
         { label: "Total orders", value: loading || error ? "—" : orders.length, note: "All customer orders" },
         { label: "Pending review", value: loading || error ? "—" : pendingOrders, note: "Awaiting a decision" },
@@ -63,7 +63,7 @@ export default function AdminOrdersPage() {
       ) : error ? null : recentOrders.length ? (
         <DashboardTable
           title="All customer orders"
-          description="Pending orders are available for restaurant review."
+          description="Orders placed by customers across PizzaHub."
           columns={["Customer", "Item", "Restaurant", "Delivery", "Total", "Payment", "Status"]}
           rows={recentOrders.map((order) => [
             order.customerName || "Customer",

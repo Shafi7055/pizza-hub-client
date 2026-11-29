@@ -59,7 +59,7 @@ export default function MenuExplorer() {
   return (
     <>
       {loading && <p className="demo-note" role="status">Loading menu items…</p>}
-      {error && <p className="demo-note" role="alert">{error} Showing the demo menu instead.</p>}
+      {error && <p className="demo-note" role="alert">{error} Showing sample menu items instead.</p>}
       {favoriteError && <p className="demo-note" role="alert">{favoriteError}</p>}
       <div className="browse-toolbar">
         <label className="search-field browse-search">

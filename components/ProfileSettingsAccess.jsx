@@ -20,7 +20,7 @@ export default function ProfileSettingsAccess() {
     return (
       <main className="role-check" aria-live="polite">
         <span className="role-check-spinner" />
-        <strong>{ready ? "Please sign in to view profile settings…" : "Loading demo session…"}</strong>
+        <strong>{ready ? "Please sign in to view profile settings…" : "Loading your session…"}</strong>
       </main>
     );
   }

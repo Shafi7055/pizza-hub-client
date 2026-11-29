@@ -140,7 +140,7 @@ export default function HomePage() {
             <span>⌘ K</span>
           </label>
         </div>
-        {menuError && <p className="demo-note" role="alert">{menuError} Showing the demo menu instead.</p>}
+        {menuError && <p className="demo-note" role="alert">{menuError} Showing sample menu items instead.</p>}
         {favoriteError && <p className="demo-note" role="alert">{favoriteError}</p>}
         {filteredItems.length ? (
           <div className="menu-grid">

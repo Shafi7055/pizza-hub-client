@@ -59,7 +59,7 @@ export default function DashboardShell({ role, children }) {
     return (
       <main className="role-check" aria-live="polite">
         <span className="role-check-spinner" />
-        <strong>{!ready ? "Loading demo session…" : !user ? "Redirecting to sign in…" : `Taking you to your ${user.role} dashboard…`}</strong>
+        <strong>{!ready ? "Loading your session…" : !user ? "Redirecting to sign in…" : `Taking you to your ${user.role} dashboard…`}</strong>
       </main>
     );
   }

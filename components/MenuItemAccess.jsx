@@ -89,7 +89,7 @@ export default function MenuItemAccess({ itemId }) {
     return (
       <main className="role-check" aria-live="polite">
         <span className="role-check-spinner" />
-        <strong>{ready ? "Please sign in to view item details…" : "Loading demo session…"}</strong>
+        <strong>{ready ? "Please sign in to view item details…" : "Loading your session…"}</strong>
       </main>
     );
   }
