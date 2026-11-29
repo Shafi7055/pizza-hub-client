@@ -130,11 +130,18 @@ h1, h2, h3, p { margin-top: 0; }
 .menu-card { overflow: hidden; border: 1px solid #eee9df; border-radius: 8px; background: var(--paper); transition: transform .25s, box-shadow .25s; }
 .menu-card:hover { transform: translateY(-5px); box-shadow: 0 15px 34px rgba(49,39,23,.09); }
 .card-image-wrap { position: relative; display: block; height: 140px; overflow: hidden; background: #e6dbca; }
+.card-image-link { position: relative; display: block; width: 100%; height: 100%; }
 .card-image { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
 .menu-card:hover .card-image { transform: scale(1.045); }
 .item-tag { position: absolute; left: 13px; top: 13px; padding: 7px 10px; border-radius: 4px; color: #493426; background: #fffaf1; font-size: 11px; font-weight: 700; }
 .favorite-button { position: absolute; top: 12px; right: 12px; width: 29px; height: 29px; display: grid; place-items: center; border: 0; border-radius: 50%; color: var(--ink); background: rgba(255,253,248,.95); cursor: pointer; font-size: 23px; line-height: 1; transition: color .2s, transform .2s; }
 .favorite-button:hover { color: var(--orange); transform: scale(1.1); }
+.favorite-button.is-favorite { color: var(--orange); }
+.favorite-button:disabled { cursor: wait; opacity: .7; }
+.cart-added-check { position: absolute; right: 12px; bottom: 12px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; color: white; background: #33804a; box-shadow: 0 2px 8px rgba(0,0,0,.2); font-size: 16px; font-weight: 700; }
+.cart-toast { position: fixed; right: 24px; bottom: 24px; z-index: 1000; display: flex; align-items: center; gap: 10px; max-width: min(420px, calc(100vw - 32px)); padding: 14px 18px; border-radius: 8px; color: white; background: #286c3e; box-shadow: 0 8px 26px rgba(0,0,0,.22); font-size: 14px; font-weight: 700; animation: cart-toast-in .2s ease-out; }
+.cart-toast span { width: 22px; height: 22px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.7); border-radius: 50%; font-size: 14px; }
+@keyframes cart-toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 .card-content { padding: 12px; }
 .card-meta { display: flex; align-items: center; gap: 8px; color: #817c72; font-size: 10px; }
 .card-meta span { color: #a56c1b; font-weight: 700; }
@@ -425,7 +432,8 @@ h1, h2, h3, p { margin-top: 0; }
 .demo-session-hint { margin: 4px 0 0; color: #969084; text-align: center; font-size: 11px; }
 .header-account { display: flex; align-items: center; gap: 12px; }
 .header-account-link { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 700; }
-.header-avatar { width: 27px; height: 27px; display: grid; place-items: center; border-radius: 50%; color: var(--orange-dark); background: #fae9df; font-size: 11px; }
+.header-avatar { width: 27px; height: 27px; display: grid; place-items: center; overflow: hidden; border-radius: 50%; color: var(--orange-dark); background: #fae9df; font-size: 11px; }
+.header-avatar img, .dashboard-avatar img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
 .header-dashboard-label { color: var(--muted); font-size: 12px; }
 .header-logout, .dashboard-signout { padding: 7px 9px; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); background: transparent; cursor: pointer; font-size: 12px; font-weight: 700; }
 .header-logout:hover, .dashboard-signout:hover { border-color: #e7b294; color: var(--orange-dark); }
@@ -457,7 +465,7 @@ h1, h2, h3, p { margin-top: 0; }
 .dashboard-topbar > div > strong { font-family: "Manrope", sans-serif; font-size: 15px; }
 .dashboard-user { display: flex; align-items: center; gap: 12px; }
 .dashboard-user-profile { display: flex; align-items: center; gap: 9px; }
-.dashboard-avatar { width: 31px; height: 31px; display: grid; place-items: center; border-radius: 50%; color: var(--orange-dark); background: var(--dashboard-avatar); font-size: 15px; font-weight: 700; }
+.dashboard-avatar { width: 31px; height: 31px; display: grid; place-items: center; overflow: hidden; border-radius: 50%; color: var(--orange-dark); background: var(--dashboard-avatar); font-size: 15px; font-weight: 700; }
 .dashboard-user-profile > span:last-child { display: flex; flex-direction: column; gap: 3px; }
 .dashboard-user strong { font-size: 12px; }.dashboard-user small { color: var(--muted); font-size: 11px; }
 .dashboard-content { max-width: 1320px; margin: 0 auto; padding: 31px; }

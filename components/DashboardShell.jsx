@@ -105,7 +105,7 @@ export default function DashboardShell({ role, children }) {
           </div>
           <div className="dashboard-user">
             <Link className="dashboard-user-profile" href={role === "vendor" ? "/dashboard/vendor/profile-settings" : role === "customer" ? "/dashboard/customer/profile-settings" : "/dashboard"}>
-              <span className="dashboard-avatar">{user.initials}</span>
+              <span className="dashboard-avatar">{user.image ? <img src={user.image} alt="" referrerPolicy="no-referrer" /> : user.initials}</span>
               <span><strong>{user.name}</strong><small>{user.email}</small></span>
             </Link>
             <button className="dashboard-signout" onClick={handleSignOut} type="button" disabled={signingOut} aria-busy={signingOut}>

@@ -34,7 +34,7 @@ export default function CustomerFavoritesPage() {
       <div className="menu-grid">
         {items.map((item) => (
           <article className="menu-card" key={item.id}>
-            <div className="card-image-wrap"><img className="card-image" src={item.image} alt={item.name} /></div>
+            <div className="card-image-wrap"><img className="card-image" src={item.image} alt={item.name} /><span className="favorite-button is-favorite" aria-label="Favorite item">♥</span></div>
             <div className="card-content">
               <h2>{item.name}</h2>
               <p>{item.description}</p>

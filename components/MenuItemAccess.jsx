@@ -176,13 +176,12 @@ export default function MenuItemAccess({ itemId }) {
                 className="button button-orange detail-order"
                 onClick={() => {
                   addItem(item);
-                  setNotice(`${item.name} added to your bag.`);
                 }}
                 type="button"
               >
                 Add to bag <span>→</span>
               </button>
-              <button className="favorite-button detail-favorite" onClick={toggleFavorite} type="button" disabled={favoriteLoading} aria-label={favorite ? "Remove from favorites" : "Add to favorites"} aria-pressed={favorite}>
+              <button className={`favorite-button detail-favorite${favorite ? " is-favorite" : ""}`} onClick={toggleFavorite} type="button" disabled={favoriteLoading} aria-label={favorite ? "Remove from favorites" : "Add to favorites"} aria-pressed={favorite}>
                 {favorite ? "♥" : "♡"}
               </button>
             </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 
 const CART_STORAGE_KEY = "pizzahub-cart";
 const CartContext = createContext(null);
@@ -21,6 +21,8 @@ function isCartItem(item) {
 export function CartProvider({ children }) {
   const [items, setItems] = useState([]);
   const [ready, setReady] = useState(false);
+  const [notice, setNotice] = useState("");
+  const noticeTimer = useRef(null);
 
   useEffect(() => {
     try {
@@ -41,6 +43,10 @@ export function CartProvider({ children }) {
     if (ready) window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
   }, [items, ready]);
 
+  useEffect(() => () => {
+    if (noticeTimer.current !== null) window.clearTimeout(noticeTimer.current);
+  }, []);
+
   const addItem = useCallback((item) => {
     const newItem = {
       id: String(item.id),
@@ -56,6 +62,9 @@ export function CartProvider({ children }) {
         ? current.map((entry) => entry.id === newItem.id ? { ...entry, quantity: Math.min(entry.quantity + 1, 99) } : entry)
         : [...current, newItem];
     });
+    setNotice(`${newItem.name} added to your bag`);
+    if (noticeTimer.current !== null) window.clearTimeout(noticeTimer.current);
+    noticeTimer.current = window.setTimeout(() => setNotice(""), 2400);
   }, []);
 
   const setQuantity = useCallback((itemId, quantity) => {
@@ -82,6 +91,7 @@ export function CartProvider({ children }) {
   return (
     <CartContext.Provider value={{ items, itemCount, ready, addItem, setQuantity, removeItem, clearCart }}>
       {children}
+      {notice && <div className="cart-toast" role="status"><span aria-hidden="true">✓</span>{notice}</div>}
     </CartContext.Provider>
   );
 }

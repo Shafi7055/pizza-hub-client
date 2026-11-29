@@ -1,11 +1,14 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import SiteFooter from "../components/SiteFooter";
 import SiteHeader from "../components/SiteHeader";
 import { useCart } from "../components/CartProvider";
+import { api } from "../lib/api";
+import FavoriteButton from "../components/FavoriteButton";
 import { menuCategories, menuItems } from "../lib/menu-data";
+import { useFavorites } from "../lib/use-favorites";
 
 function ArrowIcon() {
   return (
@@ -27,12 +30,27 @@ function SearchIcon() {
 export default function HomePage() {
   const [activeCategory, setActiveCategory] = useState("All slices");
   const [search, setSearch] = useState("");
-  const [notice, setNotice] = useState("");
-  const { addItem } = useCart();
+  const [remoteItems, setRemoteItems] = useState(null);
+  const [menuError, setMenuError] = useState("");
+  const { addItem, items: cartItems } = useCart();
+  const { favoriteIds, busyIds, loading: favoritesLoading, error: favoriteError, toggleFavorite } = useFavorites();
 
+  useEffect(() => {
+    let active = true;
+    api("/api/menu")
+      .then(({ items }) => {
+        if (active) setRemoteItems(items);
+      })
+      .catch((requestError) => {
+        if (active) setMenuError(requestError.message);
+      });
+    return () => { active = false; };
+  }, []);
+
+  const sourceItems = remoteItems || menuItems;
   const filteredItems = useMemo(() => {
     const query = search.trim().toLowerCase();
-    return menuItems.filter((item) => {
+    return sourceItems.filter((item) => {
       const matchesCategory =
         activeCategory === "All slices" || item.category === activeCategory;
       const matchesSearch =
@@ -41,12 +59,10 @@ export default function HomePage() {
         item.description.toLowerCase().includes(query);
       return matchesCategory && matchesSearch;
     });
-  }, [activeCategory, search]);
+  }, [activeCategory, search, sourceItems]);
 
   function addToCart(item) {
     addItem(item);
-    setNotice(`${item.name} added to your bag`);
-    window.setTimeout(() => setNotice(""), 2400);
   }
 
   return (
@@ -124,6 +140,8 @@ export default function HomePage() {
             <span>⌘ K</span>
           </label>
         </div>
+        {menuError && <p className="demo-note" role="alert">{menuError} Showing the demo menu instead.</p>}
+        {favoriteError && <p className="demo-note" role="alert">{favoriteError}</p>}
         {filteredItems.length ? (
           <div className="menu-grid">
             {filteredItems.map((item) => (
@@ -131,7 +149,13 @@ export default function HomePage() {
                 <div className="card-image-wrap">
                   <img className="card-image" src={item.image} alt={item.name} />
                   <span className="item-tag">{item.tag}</span>
-                  <button className="favorite-button" type="button" aria-label={`Save ${item.name} to favorites`}>♡</button>
+                  <FavoriteButton
+                    itemName={item.name}
+                    isFavorite={favoriteIds.includes(item.id)}
+                    isLoading={favoritesLoading || busyIds.includes(item.id)}
+                    onClick={() => toggleFavorite(item.id)}
+                  />
+                  {cartItems.some((cartItem) => cartItem.id === item.id) && <span className="cart-added-check" aria-label="Added to bag">✓</span>}
                 </div>
                 <div className="card-content">
                   <div className="card-meta"><span>★ {item.rating}</span><i />{item.time}<i />{item.category}</div>
@@ -176,7 +200,6 @@ export default function HomePage() {
       </section>
 
       <SiteFooter />
-      <div className="toast" aria-live="polite" data-visible={Boolean(notice)}>{notice}</div>
     </main>
   );
 }

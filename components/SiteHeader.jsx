@@ -72,7 +72,7 @@ export default function SiteHeader() {
         {user ? (
           <div className="header-account">
             <Link className="header-account-link" href={getDashboardPath(user.role)}>
-              <span className="header-avatar">{user.initials}</span>
+              <span className="header-avatar">{user.image ? <img src={user.image} alt="" referrerPolicy="no-referrer" /> : user.initials}</span>
               <span className="header-account-name">{user.name}</span>
               <span className="header-dashboard-label">Dashboard</span>
             </Link>

@@ -5,6 +5,8 @@ import Link from "next/link";
 import { menuCategories, menuItems } from "../lib/menu-data";
 import { api } from "../lib/api";
 import { useCart } from "./CartProvider";
+import FavoriteButton from "./FavoriteButton";
+import { useFavorites } from "../lib/use-favorites";
 
 const locations = ["All locations", ...new Set(menuItems.map((item) => item.location))];
 
@@ -16,8 +18,8 @@ export default function MenuExplorer() {
   const [remoteItems, setRemoteItems] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [notice, setNotice] = useState("");
-  const { addItem } = useCart();
+  const { addItem, items: cartItems } = useCart();
+  const { favoriteIds, busyIds, loading: favoritesLoading, error: favoriteError, toggleFavorite } = useFavorites();
 
   useEffect(() => {
     api("/api/menu")
@@ -52,14 +54,13 @@ export default function MenuExplorer() {
 
   function addToCart(item) {
     addItem(item);
-    setNotice(`${item.name} added to your bag`);
   }
 
   return (
     <>
       {loading && <p className="demo-note" role="status">Loading menu items…</p>}
       {error && <p className="demo-note" role="alert">{error} Showing the demo menu instead.</p>}
-      {notice && <p className="demo-note" role="status">{notice}</p>}
+      {favoriteError && <p className="demo-note" role="alert">{favoriteError}</p>}
       <div className="browse-toolbar">
         <label className="search-field browse-search">
           <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.6" /><path d="m13 13 4 4" /></svg>
@@ -91,10 +92,19 @@ export default function MenuExplorer() {
         <div className="menu-grid">
           {items.map((item) => (
             <article className="menu-card" key={item.id}>
-              <Link className="card-image-wrap" href={`/menu/${item.id}`} aria-label={`View ${item.name}`}>
-                <img className="card-image" src={item.image} alt={item.name} />
-                <span className="item-tag">{item.tag}</span>
-              </Link>
+              <div className="card-image-wrap">
+                <Link className="card-image-link" href={`/menu/${item.id}`} aria-label={`View ${item.name}`}>
+                  <img className="card-image" src={item.image} alt={item.name} />
+                  <span className="item-tag">{item.tag}</span>
+                </Link>
+                <FavoriteButton
+                  itemName={item.name}
+                  isFavorite={favoriteIds.includes(item.id)}
+                  isLoading={favoritesLoading || busyIds.includes(item.id)}
+                  onClick={() => toggleFavorite(item.id)}
+                />
+                {cartItems.some((cartItem) => cartItem.id === item.id) && <span className="cart-added-check" aria-label="Added to bag">✓</span>}
+              </div>
               <div className="card-content">
                 <div className="card-meta"><span>★ {item.rating}</span><i />{item.location}<i />{item.category}</div>
                 <div className="card-title-row">
