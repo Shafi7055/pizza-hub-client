@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { getDashboardPath } from "../lib/demo-users";
+import { getDashboardPath } from "../lib/user-roles";
 import { useDemoAuth } from "./DemoAuthProvider";
 import { useCart } from "./CartProvider";
 

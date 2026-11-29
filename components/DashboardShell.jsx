@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { getDashboardPath } from "../lib/demo-users";
+import { getDashboardPath } from "../lib/user-roles";
 import { useDemoAuth } from "./DemoAuthProvider";
 
 const dashboardLinks = {
@@ -101,7 +101,7 @@ export default function DashboardShell({ role, children }) {
       <div className="dashboard-main">
         <header className="dashboard-topbar">
           <div>
-            <span className="dashboard-kicker">DEMO WORKSPACE</span>
+            <span className="dashboard-kicker">YOUR WORKSPACE</span>
             <strong>{roleLabels[role]}</strong>
           </div>
           <div className="dashboard-user">
