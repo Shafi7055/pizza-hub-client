@@ -13,6 +13,8 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 Set `NEXT_PUBLIC_API_URL` in `.env.local` to the Express API origin (see `.env.example`). Use `npm run build` to create a production build and `npm start` to run it.
 
+Production builds default to `https://pizza-hub-server-ecru.vercel.app` when `NEXT_PUBLIC_API_URL` is unset. For the Vercel client project, set `NEXT_PUBLIC_API_URL` to the public API origin and redeploy after changing it. The API domain must allow unauthenticated public requests; Vercel Deployment Protection must not block browser requests.
+
 ## Demo routes
 
 - `/` — home page
@@ -22,4 +24,4 @@ Set `NEXT_PUBLIC_API_URL` in `.env.local` to the Express API origin (see `.env.e
 - `/dashboard/vendor/*`, `/dashboard/customer/*`, and `/dashboard/admin/*` — role-specific dashboard templates
 - `/profile-settings`, `/payment/success`, and `/payment/cancel` — account and payment route templates
 
-Use the sign-in page's demo role cards to explore seeded customer, vendor, and admin accounts. Email/password sign-in uses Better Auth when MongoDB-backed auth is enabled and the local token auth otherwise. Google sign-in appears only when the OAuth credentials are configured.
+Use the sign-in page's demo role cards to explore seeded customer, vendor, and admin accounts. Email/password sign-in uses Better Auth when MongoDB-backed auth is enabled and the local token auth otherwise. Google sign-in appears only when the API's `/api/auth/providers` endpoint reports that Google OAuth is enabled.
