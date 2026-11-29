@@ -21,6 +21,9 @@ export default function AuthPage({ mode }) {
 
   useEffect(() => {
     let active = true;
+    if (new URLSearchParams(window.location.search).has("error")) {
+      setError("Google sign-in did not finish. Please try again.");
+    }
     api("/api/auth/providers")
       .then(({ google }) => {
         if (active) setGoogleEnabled(google);
@@ -81,12 +84,12 @@ export default function AuthPage({ mode }) {
       window.localStorage.removeItem("pizzahub-demo-role");
       window.localStorage.removeItem("pizzahub-auth-mode");
       const requestedPath = new URLSearchParams(window.location.search).get("next");
-      const callbackURL = requestedPath
-        ? `${window.location.origin}/sign-in?next=${encodeURIComponent(requestedPath)}`
-        : window.location.origin;
+      const callbackURL = new URL(requestedPath ? "/sign-in" : "/", window.location.origin);
+      if (requestedPath) callbackURL.searchParams.set("next", requestedPath);
       const result = await authClient.signIn.social({
         provider: "google",
-        callbackURL,
+        callbackURL: callbackURL.toString(),
+        errorCallbackURL: new URL("/sign-in", window.location.origin).toString(),
       });
       if (result.error) throw new Error(result.error.message);
     } catch (requestError) {
