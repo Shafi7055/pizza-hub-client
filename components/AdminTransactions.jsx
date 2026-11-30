@@ -5,6 +5,12 @@ import DashboardPage from "./DashboardPage";
 import DashboardTable from "./DashboardTable";
 import { api } from "../lib/api";
 
+const sampleTransactions = [
+  { id: "sample-001", restaurant: "Brick & Basil", plan: "Premium", amount: 19, date: "Example date", status: "succeeded" },
+  { id: "sample-002", restaurant: "Greenhouse Pizza Co.", plan: "Premium", amount: 19, date: "Example date", status: "pending" },
+  { id: "sample-003", restaurant: "Little Oven Pizzeria", plan: "Premium", amount: 19, date: "Example date", status: "failed" },
+];
+
 function statusClass(status) {
   if (status === "succeeded") return "accepted";
   if (status === "failed") return "cancelled";
@@ -53,7 +59,7 @@ export default function AdminTransactions() {
       ) : error ? null : transactions.length ? (
         <DashboardTable
           title="Recent transactions"
-          description="Subscription records from the payment ledger."
+          description="Stripe-verified subscription payments."
           columns={["Restaurant", "Plan", "Amount", "Date", "Status"]}
           rows={transactions.map((entry) => [
             entry.restaurant,
@@ -70,6 +76,19 @@ export default function AdminTransactions() {
           <p>Subscription payment records will appear here when available.</p>
         </div>
       )}
+      <DashboardTable
+        title="Sample transactions"
+        description="Illustrative examples only — no payment occurred, and these are excluded from the totals above."
+        columns={["Restaurant", "Plan", "Amount", "Date", "Status", "Record type"]}
+        rows={sampleTransactions.map((entry) => [
+          entry.restaurant,
+          entry.plan,
+          `$${Number(entry.amount).toFixed(2)}`,
+          entry.date,
+          <span className={`status-pill ${statusClass(entry.status)}`} key={`${entry.id}-status`}>{entry.status}</span>,
+          <span className="status-pill pending" key={`${entry.id}-type`}>Sample only</span>,
+        ])}
+      />
       <p className="demo-note">Payment records are added after Stripe webhook signatures are verified.</p>
     </DashboardPage>
   );
