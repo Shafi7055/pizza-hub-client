@@ -5,12 +5,6 @@ import DashboardPage from "./DashboardPage";
 import DashboardTable from "./DashboardTable";
 import { api } from "../lib/api";
 
-const sampleTransactions = [
-  { id: "sample-001", restaurant: "Brick & Basil", plan: "Premium", amount: 19, date: "Example date", status: "succeeded" },
-  { id: "sample-002", restaurant: "Greenhouse Pizza Co.", plan: "Premium", amount: 19, date: "Example date", status: "pending" },
-  { id: "sample-003", restaurant: "Little Oven Pizzeria", plan: "Premium", amount: 19, date: "Example date", status: "failed" },
-];
-
 function statusClass(status) {
   if (status === "succeeded") return "accepted";
   if (status === "failed") return "cancelled";
@@ -69,26 +63,7 @@ export default function AdminTransactions() {
             <span className={`status-pill ${statusClass(entry.status)}`} key={entry.id}>{entry.status}</span>,
           ])}
         />
-      ) : (
-        <div className="empty-state">
-          <span>↗</span>
-          <h2>No transactions recorded.</h2>
-          <p>Subscription payment records will appear here when available.</p>
-        </div>
-      )}
-      <DashboardTable
-        title="Sample transactions"
-        description="Illustrative examples only — no payment occurred, and these are excluded from the totals above."
-        columns={["Restaurant", "Plan", "Amount", "Date", "Status", "Record type"]}
-        rows={sampleTransactions.map((entry) => [
-          entry.restaurant,
-          entry.plan,
-          `$${Number(entry.amount).toFixed(2)}`,
-          entry.date,
-          <span className={`status-pill ${statusClass(entry.status)}`} key={`${entry.id}-status`}>{entry.status}</span>,
-          <span className="status-pill pending" key={`${entry.id}-type`}>Sample only</span>,
-        ])}
-      />
+      ) : null}
       <p className="demo-note">Payment records are added after Stripe webhook signatures are verified.</p>
     </DashboardPage>
   );
